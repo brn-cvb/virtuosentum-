@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Virtuosentum – Liszt &amp; Paganini</title>
+<style>
+:root{--ink:#1e2333;--muted:#626b7e;--paper:#f6f3ed;--card:#fffdf9;--plum:#642d55;--plum2:#88446d;--gold:#d5a64b;--line:#e5dfd5;--green:#2f765c;--red:#a34444}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(125deg,#29263b,#642d55 68%,#88446d);color:white;padding:22px max(20px,calc((100vw - 960px)/2));}
+.brand{font-size:.78rem;text-transform:uppercase;letter-spacing:.16em;opacity:.8}
+header h1{font:clamp(1.8rem,5vw,3rem)/1.08 Georgia,serif;margin:8px 0}
+header p{max-width:680px;margin:8px 0 0;color:#f1eaf0}
+main{max-width:960px;margin:0 auto;padding:24px 18px 60px}
+.progress-wrap{display:flex;align-items:center;gap:14px;margin:0 0 22px;color:var(--muted);font-size:.9rem}
+progress{width:100%;height:10px;accent-color:var(--plum)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,4vw,36px);box-shadow:0 8px 28px #32251a0c}
+h2{font:clamp(1.5rem,4vw,2.2rem)/1.2 Georgia,serif;margin:0 0 12px}
+h3{font:1.25rem Georgia,serif;margin:0 0 8px}
+p{margin:.55em 0 1em}
+.eyebrow{color:var(--plum);font-size:.78rem;font-weight:750;letter-spacing:.1em;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:22px 0}
+.card{border:1px solid var(--line);border-radius:14px;padding:18px;background:#fff}
+.card .icon{font-size:1.55rem}
+.callout{border-left:4px solid var(--gold);padding:12px 16px;background:#fbf5e9;border-radius:0 10px 10px 0;margin:18px 0}
+button,.button{font:inherit;border:0;border-radius:10px;padding:11px 17px;background:var(--plum);color:white;font-weight:700;cursor:pointer}
+button:hover{background:var(--plum2)}
+button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button.secondary{background:#eee8e1;color:var(--ink)}
+button.secondary:hover{background:#e2d9cf}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.options{display:grid;gap:10px;margin:18px 0}
+.option{text-align:left;background:white;color:var(--ink);border:1px solid var(--line);font-weight:500}
+.option:hover{background:#f8f1f6;color:var(--ink);border-color:var(--plum2)}
+.option:disabled{cursor:default;opacity:1}
+.option.correct{border-color:var(--green);background:#edf7f1}
+.option.wrong{border-color:var(--red);background:#fbefef}
+.feedback{padding:13px 15px;border-radius:10px;margin-top:12px}
+.feedback.good{background:#edf7f1;color:#20573f}
+.feedback.try{background:#fbefef;color:#813939}
+select,textarea{font:inherit;color:var(--ink);background:white;border:1px solid #cfc7bc;border-radius:9px;padding:10px;width:100%}
+.matchrow{display:grid;grid-template-columns:minmax(160px,1fr) minmax(180px,1.2fr);gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.matchrow:last-child{border:0}
+textarea{min-height:130px;resize:vertical}
+.small{font-size:.9rem;color:var(--muted)}
+.badge{display:inline-block;background:#f1e7ef;color:var(--plum);padding:5px 10px;border-radius:99px;font-weight:700;font-size:.82rem}
+.sources a{color:var(--plum);overflow-wrap:anywhere}
+[hidden]{display:none!important}
+@media(max-width:560px){.matchrow{grid-template-columns:1fr;gap:6px}.progress-wrap{gap:8px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Musik entdecken · Lernanwendung</div>
+  <h1>Virtuosentum</h1>
+  <p>Liszt, Paganini und die Kunst, mehr zu können als nur schnell zu spielen.</p>
+</header>
+<main>
+  <div class="progress-wrap" aria-label="Lernfortschritt">
+    <span id="progressLabel">Start</span>
+    <progress id="progress" max="5" value="0"></progress>
+    <span id="scoreLabel">Punkte: 0</span>
+  </div>
+
+  <section class="panel" id="intro">
+    <div class="eyebrow">Deine Lernreise</div>
+    <h2>Woran erkennt man Virtuosität?</h2>
+    <p>An möglichst vielen Noten – oder daran, wie technische Brillanz musikalisch wirkt? In dieser kurzen Lernreise erkundest du die Welt zweier berühmter Musiker des 19. Jahrhunderts.</p>
+    <div class="grid">
+      <div class="card"><div class="icon">🎻</div><h3>Paganini</h3><p>Geiger, Bratschist, Gitarrist und Komponist – berühmt für sein außergewöhnliches Geigenspiel.</p></div>
+      <div class="card"><div class="icon">🎹</div><h3>Liszt</h3><p>Pianist und Komponist, dessen Klavierspiel das Publikum begeisterte und dessen Werk weit über das Klavier hinausreichte.</p></div>
+      <div class="card"><div class="icon">✨</div><h3>Dein Ziel</h3><p>Du unterscheidest technische Herausforderung, musikalischen Ausdruck und Bühnenwirkung – und bildest dir ein eigenes Urteil.</p></div>
+    </div>
+    <div class="callout"><strong>Leitfrage:</strong> Wann wird technische Brillanz zu musikalischem Ausdruck?</div>
+    <button onclick="show('learn')">Lernkarten ansehen →</button>
+  </section>
+
+  <section class="panel" id="learn" hidden>
+    <div class="eyebrow">Lernkarten · 1 von 4</div>
+    <h2>Was bedeutet „virtuos“?</h2>
+    <p>Ein Virtuose verbindet besondere technische Meisterschaft mit musikalischem Können. Virtuose Musik kann zum Beispiel hohes Tempo, schwierige Akkorde, große Sprünge oder einen weiten Tonumfang verlangen.</p>
+    <div class="grid">
+      <div class="card"><div class="icon">🖐️</div><h3>Technik</h3><p>Was muss die spielende Person körperlich und handwerklich bewältigen?</p></div>
+      <div class="card"><div class="icon">🎭</div><h3>Ausdruck</h3><p>Welche Wirkung, Stimmung oder Aussage entsteht durch die Musik?</p></div>
+      <div class="card"><div class="icon">👏</div><h3>Bühnenwirkung</h3><p>Wie prägt die sichtbare Darbietung den Eindruck des Publikums?</p></div>
+    </div>
+    <div class="callout">Virtuosität kann beeindrucken. Sie ist aber nicht automatisch gleichbedeutend mit musikalischer Tiefe: Das Verhältnis von Technik und Ausdruck lässt sich diskutieren.</div>
+    <div class="actions"><button onclick="learnNext(1)">Weiter: Paganini →</button></div>
+  </section>
+
+  <section class="panel" id="learn2" hidden>
+    <div class="eyebrow">Lernkarten · 2 von 4</div>
+    <h2>Niccolò Paganini</h2>
+    <p>Paganini (1782–1840) war ein italienischer Violinist und Komponist. Er spielte außerdem Bratsche und Gitarre. Zu seiner Zeit galt er als herausragender Geigenvirtuose.</p>
+    <p>Seine brillante Spieltechnik und sein auffälliges Auftreten machten ihn zu einer Legende. Dabei ist wichtig, zwischen belegbaren biografischen Angaben und Geschichten zu unterscheiden, die sich um seinen Ruf rankten.</p>
+    <div class="callout"><strong>Merke:</strong> Paganini ist vor allem mit der Geige verbunden – aber er war nicht nur Interpret, sondern auch Komponist.</div>
+    <div class="actions"><button class="secondary" onclick="learnNext(0)">← Zurück</button><button onclick="learnNext(2)">Weiter: Liszt →</button></div>
+  </section>
+
+  <section class="panel" id="learn3" hidden>
+    <div class="eyebrow">Lernkarten · 3 von 4</div>
+    <h2>Franz Liszt</h2>
+    <p>Franz Liszt (1811–1886) war Komponist, Pianist und Dirigent. Als Klaviervirtuose wurde er im 19. Jahrhundert besonders bekannt. Ein großer Teil seines umfangreichen Werks besteht aus Klaviermusik.</p>
+    <p>Liszt wirkte auch auf die Orchestermusik ein: Mit der Entwicklung der sinfonischen Dichtung gab er wichtige Impulse. Sein künstlerisches Schaffen lässt sich also nicht auf spektakuläre Klavierauftritte reduzieren.</p>
+    <div class="callout"><strong>Merke:</strong> Liszt ist vor allem mit dem Klavier verbunden und zugleich ein einflussreicher Komponist.</div>
+    <div class="actions"><button class="secondary" onclick="learnNext(1)">← Zurück</button><button onclick="learnNext(3)">Weiter: Einfluss &amp; Deutung →</button></div>
+  </section>
+
+  <section class="panel" id="learn4" hidden>
+    <div class="eyebrow">Lernkarten · 4 von 4</div>
+    <h2>Einfluss und Wirkung</h2>
+    <p>Paganinis Können und seine Wirkung auf das Publikum faszinierten viele Zeitgenossen. Liszt gehörte zu den Musikern, die von Paganinis Virtuosität beeindruckt wurden. Der Vergleich zeigt, wie ein Instrumentalstil über das eigene Instrument hinaus inspirieren kann.</p>
+    <p>Die Vorstellung vom Virtuosen als Bühnenstar gehört ebenfalls zur Geschichte des Virtuosentums. Doch ob eine Darbietung überzeugt, hängt nicht allein von Geschwindigkeit oder Schwierigkeit ab: Auch Klanggestaltung, Spannung und Ausdruck zählen.</p>
+    <div class="callout"><strong>Jetzt bist du dran:</strong> Erkunde die drei Spielrunden. Du kannst bei einer falschen Antwort erneut versuchen.</div>
+    <div class="actions"><button class="secondary" onclick="learnNext(2)">← Zurück</button><button onclick="startQuiz()">Spielrunde 1 starten →</button></div>
+  </section>
+
+  <section class="panel" id="quiz" hidden>
+    <div class="eyebrow" id="quizCount"></div>
+    <h2 id="question"></h2>
+    <div class="options" id="options"></div>
+    <div id="quizFeedback" aria-live="polite"></div>
+    <div class="actions"><button id="quizNext" onclick="nextQuiz()" hidden>Weiter →</button></div>
+  </section>
+
+  <section class="panel" id="match" hidden>
+    <div class="eyebrow">Spielrunde 2 · Zuordnen</div>
+    <h2>Wer passt wozu?</h2>
+    <p>Ordne jeder Aussage die passende Person oder Kategorie zu.</p>
+    <div id="matchRows"></div>
+    <div id="matchFeedback" aria-live="polite"></div>
+    <div class="actions"><button onclick="checkMatch()">Zuordnungen prüfen</button><button id="matchNext" onclick="show('sort')" hidden>Weiter zur Analyse →</button></div>
+  </section>
+
+  <section class="panel" id="sort" hidden>
+    <div class="eyebrow">Spielrunde 3 · Analysieren</div>
+    <h2>Was steht im Vordergrund?</h2>
+    <p>Ordne die beschriebenen Hinweise zu. Manche Situationen könnten mehrere Aspekte berühren; wähle jeweils den Schwerpunkt.</p>
+    <div id="sortRows"></div>
+    <div id="sortFeedback" aria-live="polite"></div>
+    <div class="actions"><button onclick="checkSort()">Kategorien prüfen</button><button id="sortNext" onclick="show('reflect')" hidden>Zum Abschluss →</button></div>
+  </section>
+
+  <section class="panel" id="reflect" hidden>
+    <div class="eyebrow">Abschluss · Dein Urteil</div>
+    <h2>Wann wird Brillanz zu Ausdruck?</h2>
+    <p>Formuliere eine kurze Einschätzung. Beziehe mindestens zwei Aspekte ein, zum Beispiel Technik, Klang, Wirkung oder musikalische Aussage.</p>
+    <textarea id="reflection" placeholder="Ich finde, technische Brillanz wird zu musikalischem Ausdruck, wenn …" aria-label="Deine begründete Einschätzung"></textarea>
+    <div id="reflectFeedback" aria-live="polite"></div>
+    <div class="actions"><button onclick="finishReflection()">Antwort abschließen</button><button class="secondary" onclick="show('sources')">Quellen ansehen</button></div>
+  </section>
+
+  <section class="panel" id="sources" hidden>
+    <div class="eyebrow">Geschafft</div>
+    <h2>Deine Lernreise ist abgeschlossen</h2>
+    <p id="summary"></p>
+    <div class="callout"><strong>Zum Mitnehmen:</strong> Virtuosität verbindet technische Meisterschaft mit musikalischem Können. Wie Technik und Ausdruck zusammenwirken, bleibt eine spannende Frage für Zuhörende und Musizierende.</div>
+    <h3>Quellen und weiterführende Informationen</h3>
+    <ul class="sources">
+      <li><a href="https://de.wikipedia.org/wiki/Virtuose" target="_blank" rel="noopener">Virtuose – Begriff und technische Merkmale</a></li>
+      <li><a href="https://de.wikipedia.org/wiki/Niccol%C3%B2_Paganini" target="_blank" rel="noopener">Niccolò Paganini – Biografie und Wirken</a></li>
+      <li><a href="https://de.wikipedia.org/wiki/Franz_Liszt" target="_blank" rel="noopener">Franz Liszt – Biografie und Werk</a></li>
+    </ul>
+    <p class="small">Die Infokarten fassen Angaben aus den verlinkten Artikeln zusammen. Aussagen über musikalische Qualität und Ausdruck sind als Diskussions- und Deutungsfragen gemeint, nicht als einzig richtige Bewertung.</p>
+    <div class="actions"><button onclick="restart()">Noch einmal spielen ↻</button></div>
+  </section>
+</main>
+<script>
+const sections=["intro","learn","learn2","learn3","learn4","quiz","match","sort","reflect","sources"];
+let points=0, quizIndex=0, quizData=[], attempts=new Set(), completed=0;
+function show(id){
+  sections.forEach(s=>document.getElementById(s).hidden=(s!==id));
+  const p={intro:0,learn:1,learn2:1,learn3:1,learn4:1,quiz:2,match:3,sort:4,reflect:5,sources:5}[id]||0;
+  document.getElementById("progress").value=p;
+  document.getElementById("progressLabel").textContent=["Start","Lernkarten","Quiz","Zuordnen","Analysieren","Abschluss"][p];
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function updateScore(){document.getElementById("scoreLabel").textContent="Punkte: "+points}
+function learnNext(n){show(["learn","learn2","learn3","learn4"][n])}
+const baseQuiz=[
+ {q:"Welches Instrument ist besonders eng mit Paganinis Virtuosenruhm verbunden?",a:["Die Geige","Die Orgel","Die Flöte","Das Cembalo"],c:0,e:"Paganini war vor allem als Geigenvirtuose berühmt."},
+ {q:"Welche Aussage zu Liszt trifft zu?",a:["Er war Pianist und Komponist.","Er war ausschließlich Geigenbauer.","Er war vor allem als Opernsänger bekannt.","Er komponierte nur für Bläser."],c:0,e:"Liszt war Pianist, Komponist und Dirigent; ein großer Teil seines Werks ist Klaviermusik."},
+ {q:"Welches Merkmal kann eine technische Herausforderung virtuoser Musik sein?",a:["Große Sprünge und hohes Tempo","Einheitlich leise Lautstärke","Ausschließlich lange Pausen","Nur ein einziger Ton"],c:0,e:"Hohes Tempo, schwierige Akkorde und große Sprünge können technische Ansprüche stellen."},
+ {q:"Welche Aussage über Virtuosität ist am überzeugendsten?",a:["Sie verbindet technische Meisterschaft mit musikalischem Können.","Sie bedeutet immer nur möglichst schnelles Spielen.","Sie ist nur bei Klaviermusik möglich.","Sie schließt musikalischen Ausdruck aus."],c:0,e:"Virtuosität meint mehr als Tempo: Technische Meisterschaft und Musikalität gehören zusammen."},
+ {q:"Wie sollte man Geschichten rund um Paganinis Ruf betrachten?",a:["Belegte Fakten von Legenden und Deutungen unterscheiden.","Jede überlieferte Geschichte als gesicherte Tatsache behandeln.","Nur Bühnenanekdoten beachten, nicht seine Musik.","Seine Komponistenrolle grundsätzlich ignorieren."],c:0,e:"Sein Auftreten machte ihn zur Legende; einzelne Geschichten sollten dennoch kritisch eingeordnet werden."}
+];
+function startQuiz(){
+ quizData=baseQuiz.map(x=>({...x,opts:x.a.map((t,i)=>({t,correct:i===x.c})).sort(()=>Math.random()-.5)}));
+ quizIndex=0;attempts.clear();show("quiz");renderQuiz()
+}
+function renderQuiz(){
+ const item=quizData[quizIndex];
+ document.getElementById("quizCount").textContent=`Spielrunde 1 · Frage ${quizIndex+1} von ${quizData.length}`;
+ document.getElementById("question").textContent=item.q;
+ document.getElementById("quizFeedback").innerHTML="";
+ document.getElementById("quizNext").hidden=true;
+ const box=document.getElementById("options");box.innerHTML="";
+ item.opts.forEach((o,i)=>{const b=document.createElement("button");b.className="option";b.textContent=o.t;b.onclick=()=>answerQuiz(i,b);box.appendChild(b)})
+}
+function answerQuiz(i,btn){
+ const item=quizData[quizIndex], correct=item.opts[i].correct, key=quizIndex;
+ const feedback=document.getElementById("quizFeedback");
+ if(correct){
+  if(!attempts.has(key))points++;
+  updateScore();document.querySelectorAll(".option").forEach(b=>b.disabled=true);
+  btn.classList.add("correct");feedback.innerHTML=`<div class="feedback good"><strong>Richtig.</strong> ${item.e}</div>`;
+  document.getElementById("quizNext").textContent=quizIndex===quizData.length-1?"Zuordnungsrunde →":"Nächste Frage →";
+  document.getElementById("quizNext").hidden=false
+ }else{
+  attempts.add(key);btn.classList.add("wrong");btn.disabled=true;
+  feedback.innerHTML=`<div class="feedback try"><strong>Noch nicht.</strong> Probiere eine andere Antwort. Tipp: ${item.e}</div>`
+ }
+}
+function nextQuiz(){if(quizIndex<quizData.length-1){quizIndex++;renderQuiz()}else{completed= Math.max(completed,1);buildMatch();show("match")}}
+const matchItems=[
+ ["Paganini","Geigenvirtuose und Komponist"],
+ ["Liszt","Klaviervirtuose und Komponist"],
+ ["Sinfonische Dichtung","Gattung, zu deren Entwicklung Liszt wichtige Impulse gab"]
+];
+function buildMatch(){
+ const box=document.getElementById("matchRows");box.innerHTML="";
+ matchItems.forEach((x,i)=>{box.insertAdjacentHTML("beforeend",`<div class="matchrow"><label for="m${i}">${x[0]}</label><select id="m${i}"><option value="">Bitte auswählen …</option>${matchItems.map(y=>`<option>${y[1]}</option>`).sort(()=>Math.random()-.5).map(y=>`<option>${y[1]}</option>`).join("")}</select></div>`)});
+ // Normalize duplicate placeholder option from generated options safely
+ [...box.querySelectorAll("select")].forEach(s=>{const seen=new Set();[...s.options].forEach(o=>{if(o.value&&seen.has(o.value))o.remove();else seen.add(o.value)})});
+ document.getElementById("matchFeedback").innerHTML="";document.getElementById("matchNext").hidden=true
+}
+function checkMatch(){
+ let correct=0;
+ matchItems.forEach((x,i)=>{const s=document.getElementById("m"+i);if(s.value===x[1]){correct++;s.style.borderColor="var(--green)"}else s.style.borderColor="var(--red)"});
+ const f=document.getElementById("matchFeedback");
+ if(correct===matchItems.length){if(!completed||completed<2)points+=3;completed=2;updateScore();f.innerHTML='<div class="feedback good"><strong>Alles richtig.</strong> Paganini ist mit der Geige, Liszt mit dem Klavier verbunden; Liszt prägte auch die sinfonische Dichtung mit.</div>';document.getElementById("matchNext").hidden=false}
+ else f.innerHTML=`<div class="feedback try">${correct} von ${matchItems.length} richtig. Prüfe die markierten Zuordnungen und versuche es noch einmal.</div>`
+}
+const sortItems=[
+ ["Sehr schnelle Tonfolgen und weite Sprünge","Technische Herausforderung"],
+ ["Ein Klang lässt die Musik triumphierend oder nachdenklich wirken","Ausdruck"],
+ ["Gestik und sichtbare Präsenz prägen den Eindruck des Publikums","Bühnenwirkung"]
+];
+function buildSort(){
+ const box=document.getElementById("sortRows");box.innerHTML="";
+ sortItems.forEach((x,i)=>{box.insertAdjacentHTML("beforeend",`<div class="matchrow"><label for="s${i}">${x[0]}</label><select id="s${i}"><option value="">Bitte auswählen …</option>${["Bühnenwirkung","Technische Herausforderung","Ausdruck"].sort(()=>Math.random()-.5).map(v=>`<option>${v}</option>`).join("")}</select></div>`)});
+ document.getElementById("sortFeedback").innerHTML="";document.getElementById("sortNext").hidden=true
+}
+function checkSort(){
+ let correct=0;
+ sortItems.forEach((x,i)=>{const s=document.getElementById("s"+i);if(s.value===x[1]){correct++;s.style.borderColor="var(--green)"}else s.style.borderColor="var(--red)"});
+ const f=document.getElementById("sortFeedback");
+ if(correct===sortItems.length){if(completed<3)points+=3;completed=3;updateScore();f.innerHTML='<div class="feedback good"><strong>Gut analysiert.</strong> Technik, Ausdruck und Bühnenwirkung sind unterscheidbare, aber miteinander verbundene Aspekte.</div>';document.getElementById("sortNext").hidden=false}
+ else f.innerHTML=`<div class="feedback try">${correct} von ${sortItems.length} richtig. Lies die Beispiele noch einmal und ändere deine Auswahl.</div>`
+}
+function finishReflection(){
+ const text=document.getElementById("reflection").value.trim(), f=document.getElementById("reflectFeedback");
+ if(text.length<25){f.innerHTML='<div class="feedback try">Schreibe bitte noch einen kurzen Gedanken mit Begründung (mindestens 25 Zeichen).</div>';return}
+ if(completed<4)points+=2;completed=4;updateScore();
+ document.getElementById("summary").textContent=`Du hast die Lernkarten bearbeitet, die Spielrunden abgeschlossen und ${points} Punkte gesammelt. Deine Einschätzung: „${text}“`;
+ show("sources")
+}
+function restart(){points=0;completed=0;quizIndex=0;attempts.clear();updateScore();document.getElementById("reflection").value="";show("intro")}
+buildMatch();buildSort();updateScore();
+</script>
+</body>
+</html>
